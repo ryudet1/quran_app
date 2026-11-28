@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القرآن الكريم | تحميل التطبيق للأندرويد والآيفون</title>
+  <meta name="description" content="الموقع الرسمي لتحميل تطبيق القرآن الكريم بالرسم العثماني والتجويد الملون، مع التفسير الميسر، نظام الختمة، وتلاوات أشهر القراء للأندرويد (APK) والآيفون (iOS)." />
+  <meta name="theme-color" content="#11181c" />
+
+  <!-- Favicon matching the app's teal square + crescent & star identity -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232ca4ab'/%3E%3Cpath d='M36 16a15 15 0 1 0 12 24 12 12 0 1 1-12-24z' fill='%23ffffff'/%3E%3Cpolygon points='45,19 46.8,23.2 51.3,23.6 47.9,26.6 48.9,31 45,28.6 41.1,31 42.1,26.6 38.7,23.6 43.2,23.2' fill='%23fbbf24'/%3E%3C/svg%3E" />
+
+  <!-- Arabic UI & Quranic Fonts matching https://ryudet1.github.io/quran/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="config.js"></script>
+
+  <style>
+    /* ==========================================================
+       THEME VARIABLES (Synced with ryudet1.github.io/quran)
+       ========================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-app: #11181c;
+      --bg-surface: #182127;
+      --bg-surface-alt: #202c34;
+      --bg-header: rgba(17, 24, 28, 0.90);
+      --accent: #2ca4ab;
+      --accent-hover: #238b91;
+      --accent-contrast: #061b1d;
+      --accent-soft: rgba(44, 164, 171, 0.14);
+      --accent-glow: rgba(44, 164, 171, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #28363f;
+      --border-strong: #2f404a;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.40);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+      /* Tajweed QCF V4 palette */
+      --tj-tafkhim: #3c84d5;
+      --tj-qalqala: #00deff;
+      --tj-ghunnah: #26b55d;
+      --tj-madd-lazim: #e30000;
+      --tj-madd-muttasil: #ff5e8e;
+      --tj-madd-munfasil: #ff8e3b;
+      --tj-madd-2: #ffc1e0;
+      --tj-silent: #999999;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-header: rgba(248, 250, 252, 0.92);
+      --accent: #228b91;
+      --accent-hover: #1b7277;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(34, 139, 145, 0.10);
+      --accent-glow: rgba(34, 139, 145, 0.20);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --amber: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.10);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.10);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+      --tj-tafkhim: #1d63b8;
+      --tj-qalqala: #0099b8;
+      --tj-ghunnah: #15803d;
+      --tj-madd-lazim: #c80000;
+      --tj-madd-muttasil: #d6336c;
+      --tj-madd-munfasil: #d95d16;
+      --tj-madd-2: #c96494;
+      --tj-silent: #737373;
+    }
+
+    [data-theme="sepia"] {
+      --bg-app: #f4ebd9;
+      --bg-surface: #fbf6eb;
+      --bg-surface-alt: #efe4ce;
+      --bg-header: rgba(244, 235, 217, 0.92);
+      --accent: #1f7d82;
+      --accent-hover: #186468;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(31, 125, 130, 0.12);
+      --accent-glow: rgba(31, 125, 130, 0.22);
+      --text-primary: #2b2118;
+      --text-secondary: #5c4938;
+      --text-muted: #7d6854;
+      --border: #dfd1b6;
+      --border-strong: #cdbba0;
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --amber-border: rgba(180, 83, 9, 0.35);
+      --shadow-lg: 0 24px 60px rgba(43, 33, 24, 0.14);
+      --shadow-card: 0 8px 24px rgba(43, 33, 24, 0.08);
+
+      --tj-tafkhim: #1d5fa3;
+      --tj-qalqala: #008299;
+      --tj-ghunnah: #19743c;
+      --tj-madd-lazim: #b80000;
+      --tj-madd-muttasil: #bd2d5f;
+      --tj-madd-munfasil: #c45214;
+      --tj-madd-2: #ad517d;
+      --tj-silent: #6e6257;
+    }
+
+    /* ==========================================================
+       BASE RESET & TYPOGRAPHY
+       ========================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Subtle geometric ambient glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.26;
+      background: var(--accent);
+    }
+
+    .ambient-orb.one {
+      width: 440px;
+      height: 440px;
+      top: -140px;
+      right: -120px;
+    }
+
+    .ambient-orb.two {
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      left: -120px;
+      opacity: 0.16;
+    }
+
+    /* ==========================================================
+       HEADER / NAVBAR
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 11px;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================
+       HERO SECTION
+       ========================================================== */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-glow);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.07rem;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-android {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 12px 28px var(--accent-glow);
+    }
+
+    .btn-android:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ios {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-ios:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface-alt);
+    }
+
+    .btn-download .btn-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .btn-download .btn-title {
+      font-size: 0.98rem;
+    }
+
+    .btn-download .btn-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .hero-secondary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .link-inline:hover {
+      text-decoration: underline;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 500px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================
+       INTERACTIVE PHONE MOCKUP (Matches live Quran app)
+       ========================================================== */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 356px;
+      background: var(--bg-surface);
+      border: 8px solid var(--bg-surface-alt);
+      outline: 1px solid var(--border-strong);
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 112px;
+      height: 20px;
+      background: var(--bg-surface-alt);
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-notch::after {
+      content: "";
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+    }
+
+    .mock-screen {
+      background: var(--bg-app);
+      padding-bottom: 12px;
+    }
+
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .mock-brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .mock-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-surface-alt);
+      padding: 3px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+    }
+
+    .mock-tab {
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mock-tab.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .mock-surah-card {
+      margin: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .mock-surah-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mock-surah-title {
+      font-family: 'Scheherazade New', 'Amiri Quran', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .mock-surah-en {
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .mock-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mock-pill {
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .mock-pill.on {
+      background: var(--accent-soft);
+      border-color: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mock-ayah-card {
+      margin: 0 12px 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .mock-ayah-card.bookmarked {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .mock-ayah-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mock-ayah-ref {
+      background: var(--bg-surface-alt);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .mock-ayah-text {
+      font-family: 'Amiri Quran', 'Scheherazade New', serif;
+      font-size: 1.38rem;
+      line-height: 2.15;
+      text-align: right;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .mock-tafsir {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface-alt);
+      padding: 8px 10px;
+      border-radius: 9px;
+      border-right: 3px solid var(--accent);
+      display: none;
+    }
+
+    .mock-tafsir.visible {
+      display: block;
+    }
+
+    /* Tajweed color classes */
+    .tj-tafkhim { color: var(--tj-tafkhim); }
+    .tj-qalqala { color: var(--tj-qalqala); }
+    .tj-ghunnah { color: var(--tj-ghunnah); }
+    .tj-madd6 { color: var(--tj-madd-lazim); }
+    .tj-madd45 { color: var(--tj-madd-muttasil); }
+    .tj-madd246 { color: var(--tj-madd-munfasil); }
+    .tj-silent { color: var(--tj-silent); }
+    body.tajweed-off .mock-ayah-text span { color: inherit !important; }
+
+    .mock-player {
+      margin: 12px 12px 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-player-info {
+      font-size: 0.74rem;
+      line-height: 1.35;
+    }
+
+    .mock-player-info strong {
+      display: block;
+      color: var(--text-primary);
+    }
+
+    .mock-player-info span {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+    }
+
+    .mock-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================
+       SECTIONS COMMON
+       ========================================================== */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================
+       DOWNLOAD CENTER
+       ========================================================== */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .dl-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .dl-card.featured {
+      border-color: var(--accent-glow);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 38%);
+    }
+
+    .dl-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .os-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .os-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .dl-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .dl-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .dl-specs {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .dl-specs li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .dl-specs li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .dl-btn-full {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .dl-btn-full:hover {
+      background: var(--accent-hover);
+    }
+
+    .dl-btn-outline {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .dl-btn-outline:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dl-helper-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .dl-helper-link button,
+    .dl-helper-link a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dl-helper-link button:hover,
+    .dl-helper-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================
+       FEATURES GRID
+       ========================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================
+       TAJWEED LEGEND & RECITERS
+       ========================================================== */
+    .split-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .panel-box h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .panel-box > p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tajweed-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tajweed-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.84rem;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .reciters-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .reciter-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .reciter-item strong {
+      font-weight: 700;
+    }
+
+    .reciter-tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ==========================================================
+       INSTALL STEPS
+       ========================================================== */
+    .install-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .install-tab-btn {
+      padding: 9px 18px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .install-tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================
+       MODAL (for install guides / missing file notice)
+       ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(500px, 100%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-code {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--accent);
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================
+       RESPONSIVE
+       ========================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .download-grid,
+      .features-grid,
+      .split-panel,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero-stats {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .tajweed-list {
+        grid-template-columns: 1fr;
+      }
+
+      .header-cta span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb one"></div>
+    <div class="ambient-orb two"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="brandTitle">القرآن الكريم</h1>
+          <span id="brandSubtitle">بالرسم العثماني والتجويد</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#download">التحميل المباشر</a>
+        <a href="#features">المميزات</a>
+        <a href="#tajweed">التجويد والقراء</a>
+        <a href="#install-guide">طريقة التثبيت</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="مظهر الصفحة">
+          <button type="button" class="theme-btn" data-theme-set="light" title="الوضع الفاتح" aria-label="الوضع الفاتح">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-set="sepia" title="وضع القراءة الدافئ" aria-label="وضع القراءة الدافئ">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </button>
+          <button type="button" class="theme-btn active" data-theme-set="dark" title="الوضع الداكن" aria-label="الوضع الداكن">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <a href="#download" class="header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>حمّل التطبيق</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="dot"></span>
+            <span id="heroVersionBadge">الإصدار 1.0.0 • مجاني بالكامل بدون إعلانات</span>
+          </div>
+
+          <h2 class="hero-title">
+            تطبيق <span class="highlight">القرآن الكريم</span><br />
+            بالرسم العثماني والتجويد الملون
+          </h2>
+
+          <p class="hero-desc">
+            تجربة قراءة واستماع خاشعة بتصميم هادئ ومريح للعين، تجمع بين مصحف المدينة المنورة بالرسم العثماني، دليل ألوان التجويد، التفسير الميسر، متابعة الختمة اليومية، وتلاوات نخبة من كبار القراء. حمّل التطبيق مباشرة على جوالك الآن.
+          </p>
+
+          <div class="hero-downloads">
+            <a id="heroAndroidBtn" href="downloads/app-release.apk" download="app-release.apk" class="btn-download btn-android">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.81 10.67 3.74 12.66 3.55 15h16.9c-.19-2.34-1.26-4.33-2.85-5.52zM9 13c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+              </svg>
+              <span class="btn-meta">
+                <span class="btn-title" id="heroAndroidLabel">تحميل للأندرويد (APK)</span>
+                <span class="btn-sub" id="heroAndroidMeta">تحميل مباشر • 593 KB</span>
+              </span>
+            </a>
+
+            <a id="heroIosBtn" href="downloads/app-release.ipa" download="app-release.ipa" class="btn-download btn-ios">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+              </svg>
+              <span class="btn-meta">
+                <span class="btn-title" id="heroIosLabel">تحميل للآيفون (iOS)</span>
+                <span class="btn-sub" id="heroIosMeta">ملف IPA / تثبيت سفاري</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-secondary-actions">
+            <a id="webAppDirectLink" href="https://ryudet1.github.io/quran/" target="_blank" rel="noopener" class="link-inline">
+              <span>فتح نسخة الويب مباشرة</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <span>•</span>
+            <button type="button" class="link-inline" id="copyPageLinkBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>نسخ رابط صفحة التحميل</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>١١٤ سورة</strong>
+              <span>٦٠٤ صفحة عثمانية</span>
+            </div>
+            <div class="stat-box">
+              <strong>٦ قرّاء</strong>
+              <span>تلاوات مرتلة وخاشعة</span>
+            </div>
+            <div class="stat-box">
+              <strong>٣ أوضاع</strong>
+              <span>داكن، فاتح، ودافئ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PHONE PREVIEW -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="معاينة واجهة تطبيق القرآن الكريم">
+            <div class="phone-notch"></div>
+            <div class="mock-screen">
+              <div class="mock-topbar">
+                <div class="mock-brand">
+                  <div class="mock-brand-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                  </div>
+                  <span>القرآن الكريم</span>
+                </div>
+                <div class="mock-tabs">
+                  <span class="mock-tab active">آية بآية</span>
+                  <span class="mock-tab">المصحف</span>
+                  <span class="mock-tab">الختمة</span>
+                </div>
+              </div>
+
+              <div class="mock-surah-card">
+                <div class="mock-surah-meta">سورة رقم ١ • مكية • ٧ آيات</div>
+                <div class="mock-surah-title">سُورَةُ ٱلْفَاتِحَةِ</div>
+                <div class="mock-surah-en">Al-Faatiha — The Opening</div>
+                <div class="mock-pills">
+                  <button type="button" class="mock-pill on" id="mockTajweedBtn">التجويد: مفعل</button>
+                  <button type="button" class="mock-pill" id="mockTafsirBtn">التفسير الميسر</button>
+                  <button type="button" class="mock-pill" id="mockBookmarkBtn">علامة</button>
+                </div>
+              </div>
+
+              <div class="mock-ayah-card" id="mockAyahCard">
+                <div class="mock-ayah-head">
+                  <span class="mock-ayah-ref">١:١</span>
+                  <span>صفحة ١ • الجزء ١</span>
+                </div>
+                <div class="mock-ayah-text">
+                  بِسْمِ ٱل<span class="tj-tafkhim">لَّ</span>هِ ٱ<span class="tj-silent">ل</span>رَّحْمَ<span class="tj-madd246">ـٰ</span>نِ ٱ<span class="tj-silent">ل</span>رَّحِ<span class="tj-madd246">ي</span>مِ ﴿١﴾<br />
+                  ٱلْحَمْدُ لِلَّهِ رَ<span class="tj-tafkhim">بِّ</span> ٱلْعَ<span class="tj-madd246">ـٰ</span>لَمِ<span class="tj-madd246">ي</span>نَ ﴿٢﴾
+                </div>
+                <div class="mock-tafsir" id="mockTafsirBox">
+                  <strong>التفسير الميسر:</strong> أبتدئ قراءة القرآن باسم الله مستعيناً به، (الله) عَلَمٌ على الرب المعبود بحق، (الرحمن الرحيم) اسمان يدلان على سعة رحمته تعالى.
+                </div>
+              </div>
+
+              <div class="mock-player">
+                <div class="mock-player-info">
+                  <strong>مشاري راشد العفاسي</strong>
+                  <span>سورة الفاتحة • الآية ١ من ٧</span>
+                </div>
+                <button type="button" class="mock-play-btn" id="mockPlayBtn" aria-label="معاينة التلاوة">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CENTER -->
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">التحميل المباشر</span>
+          <h2>اختر نسختك وحمّل التطبيق فوراً</h2>
+          <p>روابط تحميل مباشرة وسريعة بدون متاجر وسيطة أو إعلانات، مع نسخة ويب فورية تعمل على أي جهاز.</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- ANDROID APK -->
+          <article class="dl-card featured">
+            <div>
+              <div class="dl-card-head">
+                <div class="os-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.81 10.67 3.74 12.66 3.55 15h16.9c-.19-2.34-1.26-4.33-2.85-5.52zM9 13c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+                  </svg>
+                </div>
+                <span class="os-badge">APK مباشر</span>
+              </div>
+              <h3>الأندرويد (Android)</h3>
+              <p>حزمة تثبيت رسمية وموقّعة تعمل مباشرة على جميع هواتف وأجهزة الأندرويد.</p>
+              <ul class="dl-specs">
+                <li><span>اسم الملف</span><strong id="cardAndroidFile">app-release.apk</strong></li>
+                <li><span>الإصدار</span><strong id="cardAndroidVer">1.0.0</strong></li>
+                <li><span>الحجم</span><strong id="cardAndroidSize">593 KB</strong></li>
+                <li><span>التوافق</span><strong id="cardAndroidOs">Android 6.0+</strong></li>
+              </ul>
+            </div>
+            <div>
+              <a id="cardAndroidBtn" href="downloads/app-release.apk" download="app-release.apk" class="dl-btn-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>تحميل APK الآن</span>
+              </a>
+              <div class="dl-helper-link">
+                <span id="androidFileStatus">جاهز للتحميل المباشر</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- IOS -->
+          <article class="dl-card">
+            <div>
+              <div class="dl-card-head">
+                <div class="os-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                  </svg>
+                </div>
+                <span class="os-badge" id="cardIosBadge">IPA / iPhone</span>
+              </div>
+              <h3>الآيفون والآيباد (iOS)</h3>
+              <p>حمّل ملف iOS مباشرة أو ثبّته كـ تطبيق أصلي عبر Safari في ثوانٍ بدون كمبيوتر.</p>
+              <ul class="dl-specs">
+                <li><span>الصيغة</span><strong id="cardIosFile">app-release.ipa</strong></li>
+                <li><span>الإصدار</span><strong id="cardIosVer">1.0.0</strong></li>
+                <li><span>الحجم</span><strong id="cardIosSize">—</strong></li>
+                <li><span>التوافق</span><strong id="cardIosOs">iOS 14.0+</strong></li>
+              </ul>
+            </div>
+            <div>
+              <a id="cardIosBtn" href="downloads/app-release.ipa" download="app-release.ipa" class="dl-btn-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="cardIosBtnText">تحميل ملف iOS (IPA)</span>
+              </a>
+              <div class="dl-helper-link">
+                <button type="button" id="openIosSafariModal">أو ثبّته فوراً عبر Safari بدون شهادة</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- WEB / PWA -->
+          <article class="dl-card">
+            <div>
+              <div class="dl-card-head">
+                <div class="os-icon" aria-hidden="true">
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <span class="os-badge">نسخة الويب PWA</span>
+              </div>
+              <h3>المتصفح والكمبيوتر</h3>
+              <p>افتح التطبيق مباشرة من المتصفح على أي نظام، مع دعم التثبيت والعمل كتطبيق مستقل.</p>
+              <ul class="dl-specs">
+                <li><span>الرابط</span><strong>ryudet1.github.io/quran</strong></li>
+                <li><span>الأجهزة</span><strong>iOS / Android / PC</strong></li>
+                <li><span>التحديثات</span><strong>تلقائية فورية</strong></li>
+                <li><span>الإعلانات</span><strong>بدون أي إعلانات</strong></li>
+              </ul>
+            </div>
+            <div>
+              <a id="cardWebBtn" href="https://ryudet1.github.io/quran/" target="_blank" rel="noopener" class="dl-btn-full dl-btn-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>تشغيل التطبيق الآن</span>
+              </a>
+              <div class="dl-helper-link">
+                <span>يعمل مباشرة دون الحاجة لتنزيل ملفات</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">مميزات التطبيق</span>
+          <h2>كل ما تحتاجه لتلاوة وتدبر القرآن الكريم</h2>
+          <p>مصمم بعناية ليمنحك تجربة قراءة نقية ومزايا عملية متكاملة في تطبيق واحد خفيف وسريع.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>الرسم العثماني والتجويد الملون</h3>
+            <p>عرض دقيق بخطوط مصحف المدينة المنورة (QCF) مع تلوين أحكام التجويد الثمانية وإمكانية إظهاره أو إخفائه بضغطة زر.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg>
+            </div>
+            <h3>وضعان: آية بآية أو المصحف</h3>
+            <p>تنقل بحرية بين عرض الآيات الفردية مع أدوات التحكم، أو عرض صفحة المصحف الكاملة من ٦٠٤ صفحة مع الأجزاء والأحزاب.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <h3>مشغل صوتي متكامل لـ ٦ قراء</h3>
+            <p>استمع للآيات أو السورة كاملة مع اختيار القارئ المفضل، تكرار الآية للحفظ، والتحكم بسرعة التلاوة من 0.75x إلى 1.5x.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>نظام متابعة الختمة</h3>
+            <p>خطط ختمة مرنة (١٥، ٣٠، ٦٠ يوماً أو مفتوحة) مع متابعة دقيقة للأجزاء الـ ٣٠ والسور الـ ١١٤ وحساب نسبة الإنجاز.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>التفسير الميسر والبحث السريع</h3>
+            <p>إظهار التفسير الميسر لكل آية أو للسورة كاملة، نسخ الآيات ومشاركتها، والبحث الفوري باسم السورة أو رقم الآية (مثل ٢:٢٥٥).</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>حفظ الموضع والعلامات المرجعية</h3>
+            <p>حفظ تلقائي لآخر موضع قراءة مع إمكانية إضافة علامات مرجعية وتثبيت الآيات، وتخصيص حجم الخط وثلاثة ألوان للخلفية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAJWEED & RECITERS -->
+    <section id="tajweed">
+      <div class="container split-panel">
+        <div class="panel-box">
+          <h3>دليل ألوان التجويد داخل التطبيق</h3>
+          <p>ألوان واضحة متكيفة مع الوضع الداكن والفاتح والدافئ لتسهيل تطبيق الأحكام أثناء القراءة.</p>
+          <div class="tajweed-list">
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-tafkhim)"></span><span>التفخيم</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-qalqala)"></span><span>القلقلة</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-ghunnah)"></span><span>الغنة والإخفاء</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-madd-lazim)"></span><span>المد اللازم (٦ حركات)</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-madd-muttasil)"></span><span>المد المتصل (٤–٥ حركات)</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-madd-munfasil)"></span><span>المد المنفصل والعارض</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-madd-2)"></span><span>المد الطبيعي (حركتان)</span></div>
+            <div class="tajweed-item"><span class="swatch" style="background: var(--tj-silent)"></span><span>إدغام بلا غنة / صامت</span></div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>نخبة القراء المتوفرين</h3>
+          <p>اختر القارئ المفضل لديك مباشرة من شريط التلاوة السفلي مع تحكم كامل بالسرعة والتكرار.</p>
+          <div class="reciters-list">
+            <div class="reciter-item"><strong>مشاري راشد العفاسي</strong><span class="reciter-tag">تلاوة مرتلة</span></div>
+            <div class="reciter-item"><strong>محمود خليل الحصري</strong><span class="reciter-tag">مصحف المعلم / مرتل</span></div>
+            <div class="reciter-item"><strong>محمد صديق المنشاوي</strong><span class="reciter-tag">تلاوة خاشعة</span></div>
+            <div class="reciter-item"><strong>عبد الباسط عبد الصمد</strong><span class="reciter-tag">مرتل</span></div>
+            <div class="reciter-item"><strong>ماهر المعيقلي</strong><span class="reciter-tag">حرم مكي</span></div>
+            <div class="reciter-item"><strong>عبد الرحمن السديس</strong><span class="reciter-tag">حرم مكي</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL GUIDE -->
+    <section id="install-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">دليل التثبيت السريع</span>
+          <h2>كيف تثبّت التطبيق على جهازك؟</h2>
+          <p>خطوات بسيطة لتشغيل التطبيق في أقل من دقيقة على أندرويد أو آيفون.</p>
+        </div>
+
+        <div class="install-tabs" role="tablist">
+          <button type="button" class="install-tab-btn active" data-guide="android">أندرويد (APK)</button>
+          <button type="button" class="install-tab-btn" data-guide="ios">آيفون (iOS / Safari)</button>
+        </div>
+
+        <div class="steps-grid" id="guide-android">
+          <div class="step-card">
+            <div class="step-num">١</div>
+            <h4>حمّل ملف APK</h4>
+            <p>اضغط على زر «تحميل للأندرويد (APK)» بالأعلى ليبدأ تنزيل ملف <code>app-release.apk</code> مباشرة على جهازك.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٢</div>
+            <h4>اسمح بالتثبيت من هذا المصدر</h4>
+            <p>عند فتح الملف قد يطلب النظام السماح بالتثبيت من المتصفح، فعّل الخيار «السماح من هذا المصدر» ثم ارجع.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٣</div>
+            <h4>اضغط تثبيت وابدأ القراءة</h4>
+            <p>اضغط على «تثبيت» (Install) وسيظهر التطبيق على شاشتك الرئيسية جاهزاً للقراءة والاستماع.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid" id="guide-ios" style="display: none;">
+          <div class="step-card">
+            <div class="step-num">١</div>
+            <h4>ملف IPA أو متصفح Safari</h4>
+            <p>يمكنك تحميل ملف <code>.ipa</code> وتثبيته عبر AltStore / Sideloadly، أو التثبيت الفوري بدون أدوات عبر Safari.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٢</div>
+            <h4>اضغط على أيقونة المشاركة</h4>
+            <p>عند فتح نسخة الويب في Safari على الآيفون، اضغط على زر المشاركة في الأسفل (المربع الذي يخرج منه سهم).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">٣</div>
+            <h4>اختر «إضافة إلى الشاشة الرئيسية»</h4>
+            <p>اختر Add to Home Screen ثم «إضافة»، وسيظهر التطبيق كأيقونة مستقلة بملء الشاشة مثل أي تطبيق.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>القرآن الكريم</strong> — بالرسم العثماني والتجويد • نسخة تحميل رسمية
+      </div>
+      <div class="footer-links">
+        <a href="#download">التحميل المباشر</a>
+        <a id="footerWebLink" href="https://ryudet1.github.io/quran/" target="_blank" rel="noopener">نسخة الويب</a>
+        <a href="#install-guide">دليل التثبيت</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">معلومة</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const cfg = window.QURAN_APP_CONFIG || {};
+      const root = document.documentElement;
+
+      // 1. Apply config values cleanly
+      if (cfg.appName) document.getElementById("brandTitle").textContent = cfg.appName;
+      if (cfg.appSubtitle) document.getElementById("brandSubtitle").textContent = cfg.appSubtitle;
+      if (cfg.version) {
+        document.getElementById("heroVersionBadge").textContent =
+          `الإصدار ${cfg.version} • مجاني بالكامل بدون إعلانات`;
+      }
+
+      if (cfg.webAppUrl) {
+        ["webAppDirectLink", "cardWebBtn", "footerWebLink"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = cfg.webAppUrl;
+        });
+      }
+
+      // Android config
+      if (cfg.android) {
+        const aUrl = cfg.android.url || "downloads/app-release.apk";
+        const aName = cfg.android.fileName || "app-release.apk";
+        const aSize = cfg.android.size || "593 KB";
+        const heroBtn = document.getElementById("heroAndroidBtn");
+        const cardBtn = document.getElementById("cardAndroidBtn");
+
+        heroBtn.href = aUrl;
+        heroBtn.setAttribute("download", aName);
+        cardBtn.href = aUrl;
+        cardBtn.setAttribute("download", aName);
+
+        document.getElementById("heroAndroidLabel").textContent = cfg.android.label || "تحميل للأندرويد (APK)";
+        document.getElementById("heroAndroidMeta").textContent = `تحميل مباشر • ${aSize}`;
+        document.getElementById("cardAndroidFile").textContent = aName;
+        document.getElementById("cardAndroidVer").textContent = cfg.version || "1.0.0";
+        document.getElementById("cardAndroidSize").textContent = aSize;
+        document.getElementById("cardAndroidOs").textContent = cfg.android.minOs || "Android 6.0+";
+      }
+
+      // iOS config
+      if (cfg.ios) {
+        const mode = cfg.ios.mode || "ipa";
+        const iUrl = mode === "pwa" ? (cfg.ios.pwaUrl || cfg.webAppUrl) : (cfg.ios.url || "downloads/app-release.ipa");
+        const iName = cfg.ios.fileName || "app-release.ipa";
+        const heroIos = document.getElementById("heroIosBtn");
+        const cardIos = document.getElementById("cardIosBtn");
+
+        heroIos.href = iUrl;
+        cardIos.href = iUrl;
+
+        if (mode === "ipa") {
+          heroIos.setAttribute("download", iName);
+          cardIos.setAttribute("download", iName);
+          document.getElementById("heroIosMeta").textContent = `ملف IPA • ${cfg.ios.size || "تحميل مباشر"}`;
+          document.getElementById("cardIosBadge").textContent = "IPA مباشر";
+          document.getElementById("cardIosBtnText").textContent = "تحميل ملف iOS (IPA)";
+        } else {
+          heroIos.removeAttribute("download");
+          cardIos.removeAttribute("download");
+          heroIos.target = "_blank";
+          heroIos.rel = "noopener";
+          cardIos.target = "_blank";
+          cardIos.rel = "noopener";
+          const modeLabels = {
+            appstore: { meta: "App Store / TestFlight", badge: "App Store", btn: "فتح في App Store" },
+            ota: { meta: "تثبيت لاسلكي مباشر", badge: "OTA مباشر", btn: "تثبيت على الآيفون" },
+            pwa: { meta: "تثبيت عبر Safari", badge: "iOS Safari", btn: "تثبيت على الآيفون عبر Safari" }
+          };
+          const chosen = modeLabels[mode] || modeLabels.pwa;
+          document.getElementById("heroIosMeta").textContent = chosen.meta;
+          document.getElementById("cardIosBadge").textContent = chosen.badge;
+          document.getElementById("cardIosBtnText").textContent = chosen.btn;
+        }
+
+        document.getElementById("heroIosLabel").textContent = cfg.ios.label || "تحميل للآيفون (iOS)";
+        document.getElementById("cardIosFile").textContent = mode === "ipa" ? iName : "تطبيق iOS";
+        document.getElementById("cardIosVer").textContent = cfg.version || "1.0.0";
+        document.getElementById("cardIosSize").textContent = cfg.ios.size || "—";
+        document.getElementById("cardIosOs").textContent = cfg.ios.minOs || "iOS 14.0+";
+      }
+
+      // 2. Theme switcher (Dark / Warm Sepia / Light)
+      const themeButtons = document.querySelectorAll("[data-theme-set]");
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeButtons.forEach((b) => b.classList.toggle("active", b.dataset.themeSet === theme));
+        try { localStorage.setItem("quran_landing_theme", theme); } catch (_) {}
+      }
+      themeButtons.forEach((btn) => btn.addEventListener("click", () => setTheme(btn.dataset.themeSet)));
+      try {
+        const saved = localStorage.getItem("quran_landing_theme");
+        if (saved) setTheme(saved);
+      } catch (_) {}
+
+      // 3. Interactive phone mockup controls
+      const tajweedBtn = document.getElementById("mockTajweedBtn");
+      const tafsirBtn = document.getElementById("mockTafsirBtn");
+      const bookmarkBtn = document.getElementById("mockBookmarkBtn");
+      const tafsirBox = document.getElementById("mockTafsirBox");
+      const ayahCard = document.getElementById("mockAyahCard");
+      const playBtn = document.getElementById("mockPlayBtn");
+
+      tajweedBtn.addEventListener("click", () => {
+        const isOff = document.body.classList.toggle("tajweed-off");
+        tajweedBtn.classList.toggle("on", !isOff);
+        tajweedBtn.textContent = isOff ? "التجويد: مطفأ" : "التجويد: مفعل";
+      });
+
+      tafsirBtn.addEventListener("click", () => {
+        const shown = tafsirBox.classList.toggle("visible");
+        tafsirBtn.classList.toggle("on", shown);
+      });
+
+      bookmarkBtn.addEventListener("click", () => {
+        const marked = ayahCard.classList.toggle("bookmarked");
+        bookmarkBtn.classList.toggle("on", marked);
+        bookmarkBtn.textContent = marked ? "محفوظة ✓" : "علامة";
+      });
+
+      let playing = false;
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.innerHTML = playing
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+        showToast(playing ? "معاينة: تلاوة مشاري العفاسي" : "تم إيقاف المعاينة");
+      });
+
+      // 4. Install guide tabs
+      const guideTabs = document.querySelectorAll("[data-guide]");
+      guideTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.guide;
+          guideTabs.forEach((b) => b.classList.toggle("active", b === btn));
+          document.getElementById("guide-android").style.display = target === "android" ? "grid" : "none";
+          document.getElementById("guide-ios").style.display = target === "ios" ? "grid" : "none";
+        });
+      });
+
+      // 5. Modal helpers
+      const modal = document.getElementById("infoModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+      function openModal(title, html) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        modal.classList.add("open");
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+      modalCloseBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      document.getElementById("openIosSafariModal").addEventListener("click", () => {
+        const webUrl = (cfg.ios && cfg.ios.pwaUrl) || cfg.webAppUrl || "https://ryudet1.github.io/quran/";
+        openModal("تثبيت التطبيق على الآيفون عبر Safari", `
+          <p>يمكن لأي مستخدم آيفون تثبيت التطبيق مباشرة على الشاشة الرئيسية بدون الحاجة لملف IPA أو App Store:</p>
+          <ol style="padding-right: 20px; display: grid; gap: 6px;">
+            <li>افتح رابط التطبيق في متصفح <strong>Safari</strong>.</li>
+            <li>اضغط على أيقونة <strong>المشاركة</strong> في أسفل الشاشة.</li>
+            <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+          </ol>
+          <a href="${webUrl}" target="_blank" rel="noopener" class="dl-btn-full" style="margin-top: 6px;">فتح التطبيق في Safari الآن</a>
+        `);
+      });
+
+      // 6. Check local files when served over HTTP(S) so owner gets clear notice if file not yet copied
+      const missingState = { android: false, ios: false };
+      async function checkDownloadFile(url, key) {
+        if (!location.protocol.startsWith("http") || !url || url.startsWith("http") || url.startsWith("itms-services:")) return;
+        try {
+          const res = await fetch(url, { method: "HEAD" });
+          if (!res.ok) missingState[key] = true;
+        } catch (_) {
+          // Ignore network errors on local static checks
+        }
+      }
+      if (cfg.android) checkDownloadFile(cfg.android.url, "android");
+      if (cfg.ios && cfg.ios.mode === "ipa") checkDownloadFile(cfg.ios.url, "ios");
+
+      function attachMissingGuard(ids, key, expectedFile) {
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("click", (e) => {
+            if (missingState[key]) {
+              e.preventDefault();
+              openModal("تنبيه لصاحب الموقع: الملف غير موجود بعد", `
+                <p>زر التحميل مربوط وجاهز، لكن لم يتم وضع الملف في المجلد حتى الآن.</p>
+                <p>ضع ملف التطبيق داخل مجلد <strong>downloads</strong> بهذا الاسم:</p>
+                <div class="modal-code">downloads/${expectedFile}</div>
+                <p style="font-size:0.84rem; color: var(--text-muted);">ملاحظة: تأكد من عدم رفع ملفات التوقيع (<code>.jks</code> أو <code>certification.txt</code>) للمجلد العام.</p>
+              `);
+            }
+          });
+        });
+      }
+      attachMissingGuard(["heroAndroidBtn", "cardAndroidBtn"], "android", (cfg.android && cfg.android.fileName) || "app-release.apk");
+      if (!cfg.ios || cfg.ios.mode === "ipa") {
+        attachMissingGuard(["heroIosBtn", "cardIosBtn"], "ios", (cfg.ios && cfg.ios.fileName) || "app-release.ipa");
+      }
+
+      // 7. Copy page link button + Toast
+      let toastTimer;
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      document.getElementById("copyPageLinkBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          showToast("تم نسخ رابط صفحة التحميل ✓");
+        } catch (_) {
+          showToast("انسخ الرابط من شريط العنوان بالأعلى");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
